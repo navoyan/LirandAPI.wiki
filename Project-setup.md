@@ -61,9 +61,9 @@ as well as some dependencies of Lirand API
 
 # Entrypoint to your plugin
 
-You need to register `LirandAPI` instance to use some features of this library. You can do that by simply calling `LirandAPI.register(plugin)`.
+You need to register [LirandAPI](https://github.com/dyam0/LirandAPI/blob/main/src/main/kotlin/lirand/api/LirandAPI.kt) instance to use some features of this library. You can do that by simply calling `LirandAPI.register(plugin)`.
 
-In addition, you can also extend `KotlinPlugin` class which is subclass of MCCoroutine `SuspendingJavaPlugin`. In this case LirandAPI registers automatically. `SuspendingJavaPlugin` allows you to override suspend callback functions so the logic of registering `LirandAPI` was moved to `onEnable` which should not be overrided. Your code must look like this:
+In addition, you can also extend [KotlinPlugin](https://github.com/dyam0/LirandAPI/blob/main/src/main/kotlin/lirand/api/architecture/KotlinPlugin.kt) class which is subclass of MCCoroutine [SuspendingJavaPlugin](https://github.com/Shynixn/MCCoroutine/blob/master/mccoroutine-bukkit-api/src/main/java/com/github/shynixn/mccoroutine/bukkit/SuspendingJavaPlugin.kt). In this case LirandAPI registers automatically. [SuspendingJavaPlugin](https://github.com/Shynixn/MCCoroutine/blob/master/mccoroutine-bukkit-api/src/main/java/com/github/shynixn/mccoroutine/bukkit/SuspendingJavaPlugin.kt) allows you to override suspend callback functions so the logic of registering [LirandAPI](https://github.com/dyam0/LirandAPI/blob/main/src/main/kotlin/lirand/api/LirandAPI.kt) was moved to `onEnable` which should not be overrided. Your code must look like this:
 ```kt
 class MyPlugin : KotlinPlugin() {
     override suspend fun onLoadAsync() {
